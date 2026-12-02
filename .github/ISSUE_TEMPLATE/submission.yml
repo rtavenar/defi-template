@@ -1,0 +1,30 @@
+name: Submission
+description: Submit predictions on the test set of "Short-term forecasting on ETT"
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Create the file with `save_submission(pred)` (see `challenge_data.py`), pred of shape `(336, 24)`,
+        then **drag and drop `submission.zip`** into the field below.
+        Your public score is posted as a comment within 1 to 2 minutes.
+  - type: input
+    id: team
+    attributes:
+      label: Team name
+      description: Always the same for all your submissions (40 characters max).
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Submission file
+      description: Drag and drop submission.zip here (25 MB max).
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Method description (optional)
+      description: "One line, shown in the leaderboard. E.g.: PatchTST, patch 16, RevIN, 20 epochs"

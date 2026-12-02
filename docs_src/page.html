@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f5ff;
+  --surface: #ffffff;
+  --ink: #14141f;
+  --muted: #5e5b78;
+  --line: #e4e1f7;
+  --accent: #5b3df5;
+  --accent-soft: #ece8ff;
+  --accent-2: #ff4d8d;
+  --on-accent: #ffffff;
+  --code-bg: #14141f;
+  --code-ink: #e6e4f5;
+  --gold: #e8336f; --silver: #5e5b78; --bronze: #5b3df5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0e1a; --surface: #18172a; --ink: #eeedf8; --muted: #a19dc0;
+    --line: #2b2945; --accent: #8b75ff; --accent-soft: #241f45; --accent-2: #ff6fa3;
+    --on-accent: #0f0e1a; --code-bg: #0a0913; --code-ink: #e6e4f5;
+    --gold: #ff6fa3; --silver: #a19dc0; --bronze: #8b75ff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f0e1a; --surface: #18172a; --ink: #eeedf8; --muted: #a19dc0;
+  --line: #2b2945; --accent: #8b75ff; --accent-soft: #241f45; --accent-2: #ff6fa3;
+  --on-accent: #0f0e1a; --code-bg: #0a0913; --code-ink: #e6e4f5;
+  --gold: #ff6fa3; --silver: #a19dc0; --bronze: #8b75ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+/* En-tête */
+header.hero { border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .wrap { padding-top: 56px; padding-bottom: 48px; position: relative; z-index: 1; }
+.kicker { font: 500 13px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; margin: 14px 0 16px; letter-spacing: -.02em; }
+.lede { font-size: 19px; max-width: 620px; color: var(--muted); margin: 0 0 28px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.hero-path { position: absolute; right: -30px; top: 150px; width: 430px; max-width: 45%; opacity: .9; z-index: 0; pointer-events: none; }
+.hero-path path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hero-path .past { stroke: var(--muted); stroke-width: 3; }
+.hero-path .band { fill: var(--accent-soft); stroke: none; }
+.hero-path .t { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 8 7; }
+.hero-path .now { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+.hero-path circle { fill: var(--accent-2); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-path .t { animation: none; stroke-dashoffset: 0; } }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 40px; border-top: 1px solid var(--line); }
+.facts div { padding: 14px 12px 0 0; }
+.facts b { display: block; font: 600 22px/1.2 "Fraunces", serif; }
+.facts span { font-size: 13px; color: var(--muted); }
+
+nav.toc { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 14px; white-space: nowrap; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--ink); }
+
+section { padding: 56px 0 8px; }
+h2 { font-family: "Fraunces", serif; font-weight: 700; font-size: 32px; margin: 0 0 18px; letter-spacing: -.01em; }
+h2 .n { font: 500 14px "IBM Plex Mono", monospace; color: var(--accent); margin-right: 10px; vertical-align: middle; }
+h3 { font-size: 17px; margin: 26px 0 8px; }
+p { margin: 0 0 14px; max-width: 70ch; }
+
+.samples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 8px; }
+.pair { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.pair img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; background: #000; image-rendering: auto; }
+.pair img + img { margin-top: 6px; }
+.pair figcaption { font: 12px "IBM Plex Mono", monospace; color: var(--muted); display: flex; justify-content: space-between; margin-top: 6px; }
+.note { font-size: 14px; color: var(--muted); }
+
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0; max-width: 72ch; }
+.callout p:last-child { margin-bottom: 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td code, p code, li code { font: 14px "IBM Plex Mono", monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.table-scroll table th:first-child, .table-scroll table td:first-child { padding-left: 16px; }
+
+pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font: 14px/1.6 "IBM Plex Mono", monospace; margin: 14px 0 18px; }
+pre .c { color: #8b93a3; }
+pre .k { color: #ff9d6e; }
+pre .s { color: #a8d8a0; }
+
+.formula { font: 17px "IBM Plex Mono", monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; overflow-x: auto; }
+
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 18px 0; max-width: 72ch; }
+ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 44px; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 600 14px/28px "IBM Plex Mono", monospace; text-align: center; }
+
+ul.rules { padding-left: 20px; max-width: 72ch; }
+ul.rules li { margin-bottom: 8px; }
+
+/* Classement */
+.lb-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.lb-meta { font-size: 13px; color: var(--muted); }
+#lb td.rank { font: 600 15px "IBM Plex Mono", monospace; width: 48px; }
+#lb tr.r1 td.rank { color: var(--gold); } #lb tr.r2 td.rank { color: var(--silver); } #lb tr.r3 td.rank { color: var(--bronze); }
+#lb td.score { font: 600 16px "IBM Plex Mono", monospace; white-space: nowrap; }
+#lb td.team { font-weight: 600; }
+#lb td.team small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+#lb tr.baseline td { color: var(--muted); font-style: italic; }
+#lb tr.baseline td.team { font-weight: 500; }
+#lb td.num { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; min-width: 60px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+tr.baseline .bar i { background: var(--muted); }
+.empty { padding: 28px 16px; color: var(--muted); text-align: center; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; }
+.timeline div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.timeline b { display: block; font: 600 13px "IBM Plex Mono", monospace; color: var(--accent); margin-bottom: 4px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 0 40px; font-size: 14px; color: var(--muted); }
+.theme-toggle { float: right; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; }
+
+@media (max-width: 760px) {
+  .samples { grid-template-columns: repeat(2, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .hero-path { opacity: .25; max-width: 100%; right: -120px; }
+  #lb .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-path" viewBox="0 0 540 300" aria-hidden="true">
+    <path class="band" d="M330 150 C 370 90, 420 60, 470 70 S 520 120, 535 100 L 535 230 C 510 250, 470 240, 440 220 S 370 210, 330 175 Z"/>
+    <path class="past" d="M10 190 C 40 150, 60 120, 90 160 S 140 230, 170 170 S 220 90, 250 140 S 300 200, 330 160"/>
+    <path class="now" d="M330 30 L 330 280"/>
+    <path class="t" d="M330 160 C 370 130, 410 110, 450 140 S 500 180, 535 150"/>
+    <circle cx="330" cy="160" r="7"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">{{kicker}}</div>
+    <h1>{{title}}</h1>
+    <p class="lede">{{lede}}</p>
+    <div class="cta">
+      <a class="btn primary" href="#data">Get the data</a>
+      <a class="btn" href="#leaderboard">Leaderboard</a>
+    </div>
+    <div class="facts">
+      <div><b>{{metric_name}}</b><span>metric ({{metric_direction}})</span></div>
+      <div><b>{{n_test}}</b><span>test samples</span></div>
+      <div><b>{{deadline_short}}</b><span>submission deadline</span></div>
+      <div><b>{{max_per_day}} / 24 h</b><span>submissions per team</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#task">Task</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a>
+  <a href="#submit">Submit</a><a href="#rules">Rules</a><a href="#calendar">Calendar</a><a href="#leaderboard">Leaderboard</a>{{resources_link}}
+</div></nav>
+
+<main class="wrap">
+
+<section id="task">
+  <h2><span class="n">01</span>Task</h2>
+{{task}}
+</section>
+
+<section id="data">
+  <h2><span class="n">02</span>Data</h2>
+  <p>Everything goes through <a href="https://github.com/{{repo}}/blob/main/challenge_data.py"><code>challenge_data.py</code></a>, which only depends on NumPy and downloads the files on first use:</p>
+<pre><span class="c"># wget https://raw.githubusercontent.com/{{repo}}/main/challenge_data.py</span>
+<span class="k">from</span> challenge_data <span class="k">import</span> load_train, load_test, score, save_submission
+
+train = load_train()   <span class="c"># dict of arrays</span>
+test = load_test()     <span class="c"># dict of arrays: test inputs only</span>
+{{shapes_comment}}</pre>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Split</th><th>Key</th><th>Shape</th><th>Content</th></tr></thead>
+    <tbody>
+{{array_rows}}
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Direct download: <a href="https://github.com/{{repo}}/releases/download/{{tag}}/train.npz">train.npz</a> · <a href="https://github.com/{{repo}}/releases/download/{{tag}}/test.npz">test.npz</a>. No validation set is provided: build your own from the training data, and think about how (time order!).</p>
+{{data_extra}}
+</section>
+
+<section id="evaluation">
+  <h2><span class="n">03</span>Evaluation</h2>
+{{metric_html}}
+  <p>The function <code>score(pred, target)</code> of <code>challenge_data.py</code> computes exactly the official metric: use it on your validation split.</p>
+  <div class="callout">
+    <p><strong>Public test, private test.</strong> The test set is randomly split in two halves. The online leaderboard only uses the <em>public</em> half. The final ranking uses the <em>private</em> half, with the best submission (on the public half) of each team. Overfitting the public leaderboard does not pay.</p>
+  </div>
+</section>
+
+<section id="submit">
+  <h2><span class="n">04</span>Submit</h2>
+  <ol class="steps">
+    <li>Predict {{submission_what}} for the <strong>whole test set, in the order</strong> of <code>load_test()</code>: an array of shape <code>{{submission_shape}}</code>.</li>
+    <li>Write the file with <code>save_submission(pred)</code>: it creates <code>submission.zip</code>.</li>
+    <li>Open a <a href="https://github.com/{{repo}}/issues/new?template=submission.yml">"Submission" issue</a> on the challenge repository (GitHub account required), give your team name and drag and drop <code>submission.zip</code>.</li>
+    <li>A bot scores the submission on the public test, answers in the issue and updates the leaderboard below.</li>
+  </ol>
+<pre>pred = my_model_predict(test)   <span class="c"># shape {{submission_shape}}</span>
+save_submission(pred)</pre>
+  <p><a class="btn primary" href="https://github.com/{{repo}}/issues/new?template=submission.yml">Make a submission</a></p>
+</section>
+
+<section id="rules">
+  <h2><span class="n">05</span>Rules</h2>
+  <ul class="rules">
+{{rules}}
+  </ul>
+</section>
+
+<section id="calendar">
+  <h2><span class="n">06</span>Calendar</h2>
+  <div class="timeline">
+    <div><b>Opens</b>{{opens}}</div>
+    <div><b>Submission &amp; code deadline</b>{{deadline}}</div>
+    <div><b>Results &amp; presenters</b>{{announcement}}</div>
+    <div><b>Presentations</b>{{presentation}}</div>
+  </div>
+  <p style="margin-top:18px">{{bonus}}</p>
+</section>
+
+<section id="leaderboard">
+  <div class="lb-head">
+    <h2><span class="n">07</span>Public leaderboard</h2>
+    <span class="lb-meta" id="lb-meta">Loading…</span>
+  </div>
+  <p class="note">Best submission of each team, {{metric_name}} on the public half of the test set ({{metric_direction}}). Rows in italics are baselines from the teaching team.</p>
+  <div class="table-scroll">
+    <table id="lb">
+      <thead><tr><th>#</th><th>Team</th><th>Score</th><th class="hide-sm">Subm.</th><th class="hide-sm">Last</th></tr></thead>
+      <tbody><tr><td colspan="5" class="empty">Loading the leaderboard…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{{resources}}
+</main>
+
+<footer><div class="wrap">
+  <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
+  {{course}} · challenge organized by {{organizer}}.
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  // Leaderboard: raw file of the repo first (up to date without waiting for GitHub Pages), local copy as fallback
+  var REPO = "{{repo}}";
+  var sources = ["https://raw.githubusercontent.com/" + REPO + "/main/docs/leaderboard.json?t=" + Date.now(), "leaderboard.json"];
+  var tbody = document.querySelector("#lb tbody"), meta = document.getElementById("lb-meta");
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) + " " +
+           d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
+  function render(lb) {
+    var rows = lb.rows || [], dec = lb.decimals == null ? 4 : lb.decimals, hib = !!lb.higher_is_better;
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">No submission yet. Your turn!</td></tr>'; }
+    else {
+      var scores = rows.map(function (r) { return r.score; });
+      var best = hib ? Math.max.apply(null, scores) : Math.min.apply(null, scores);
+      var worst = hib ? Math.min.apply(null, scores) : Math.max.apply(null, scores);
+      var rank = 0, html = "";
+      rows.forEach(function (r) {
+        if (!r.baseline) rank++;
+        var cls = r.baseline ? "baseline" : (rank <= 3 ? "r" + rank : "");
+        var w = best === worst ? 1 : 0.1 + 0.9 * (r.score - worst) / (best - worst);
+        var issue = "https://github.com/" + REPO + "/issues/" + r.issue;
+        html += '<tr class="' + cls + '"><td class="rank">' + (r.baseline ? "–" : rank) + "</td>" +
+          '<td class="team">' + esc(r.team) + (r.description ? "<small>" + esc(r.description) + "</small>" : "") + "</td>" +
+          '<td class="score">' + (r.issue ? '<a href="' + issue + '" style="color:inherit;text-decoration:none">' : "") +
+          r.score.toFixed(dec) + (r.issue ? "</a>" : "") +
+          '<div class="bar"><i style="width:' + Math.round(100 * Math.max(0, Math.min(1, w))) + '%"></i></div></td>' +
+          '<td class="num hide-sm">' + (r.baseline ? "" : r.n_submissions) + "</td>" +
+          '<td class="num hide-sm">' + (r.baseline ? "" : fmtDate(r.date)) + "</td></tr>";
+      });
+      tbody.innerHTML = html;
+    }
+    meta.textContent = lb.updated ? "Updated " + fmtDate(lb.updated) : "";
+  }
+  function load(i) {
+    if (i >= sources.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">Leaderboard unavailable for now.</td></tr>'; meta.textContent = ""; return; }
+    fetch(sources[i], { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(render).catch(function () { load(i + 1); });
+  }
+  load(0);
+})();
+</script>
+</body>
+</html>

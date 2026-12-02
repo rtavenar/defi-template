@@ -1,0 +1,10 @@
+# Organizer-only (never commit)
+private/
+release/
+TEMPLATE.md
+# Local
+data/
+*.zip
+comment.md
+__pycache__/
+.ipynb_checkpoints/

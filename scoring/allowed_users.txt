@@ -1,0 +1,2 @@
+# GitHub accounts allowed to submit (one per line).
+# Empty file (comments aside) = anyone can submit.

@@ -1,0 +1,97 @@
+{
+  "_comment": "Single source of truth for one challenge. Edit, then run: python prepare_data.py && python tools/render.py",
+  "id": "dl4ts-00",
+  "repo": "rtavenar/dl4ts-challenge-00",
+  "title": "Short-term forecasting on ETT",
+  "kicker": "DL4TS challenge 00 · IP Paris",
+  "lede": "Forecast the next 24 hours of electricity-transformer measurements. <strong>Beat the linear baseline.</strong>",
+  "course": "Deep Learning for Time Series — IP Paris",
+  "organizer": "Romain Tavenard",
+  "metric": {
+    "key": "mse",
+    "name": "MSE",
+    "higher_is_better": false,
+    "decimals": 4,
+    "extra": [
+      "mae"
+    ]
+  },
+  "quantiles": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "data_release_tag": "data-v1",
+  "public_fraction": 0.5,
+  "rules": {
+    "team_size": "1 to 2",
+    "max_per_day": 3,
+    "compute_budget": "at most 3 minutes of training on a laptop CPU for the final submission",
+    "pretrained_allowed": false,
+    "extra_rules": []
+  },
+  "code": {
+    "required": true,
+    "entry_point": "make_submission.py",
+    "how_to_submit": "send a zip of your code (with a <code>make_submission.py</code> that regenerates your final <code>submission.zip</code> from the provided files only) by e-mail to the instructor, subject <code>[DL4TS challenge 00] team name</code>."
+  },
+  "calendar": {
+    "opens": "2027-01-11T09:15:00+01:00",
+    "deadline": "2027-01-13T23:59:59+01:00",
+    "announcement": "2027-01-14T20:00:00+01:00",
+    "presentation": "2027-01-18T09:15:00+01:00"
+  },
+  "bonus": "The winning team (best private score among verified submissions) and possibly a second team chosen for the quality of its analysis present their solution (5–7 min) at the beginning of the next session, for a bonus on the final grade.",
+  "admins": [
+    "rtavenar"
+  ],
+  "timezone_label": "Paris time",
+  "submission_shape": [
+    336,
+    24
+  ],
+  "submission_dtype": "float32",
+  "arrays": {
+    "train": [
+      {
+        "name": "series",
+        "shape": [
+          2,
+          11520,
+          7
+        ],
+        "dtype": "float32",
+        "description": "standardized ETTh1 and ETTh2 series (first 16 months), (dataset, time, channel); channels: HUFL, HULL, MUFL, MULL, LUFL, LULL, OT"
+      }
+    ],
+    "test": [
+      {
+        "name": "x",
+        "shape": [
+          336,
+          96
+        ],
+        "dtype": "float32",
+        "description": "input windows of 96 hours (one channel each), shuffled"
+      }
+    ],
+    "target": {
+      "shape": [
+        336,
+        24
+      ],
+      "description": "the next 24 hours of each test window"
+    }
+  },
+  "n_test": {
+    "total": 336,
+    "public": 168,
+    "private": 168
+  }
+}
